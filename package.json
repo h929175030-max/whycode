@@ -1,5 +1,32 @@
 {
   "name": "whycode",
   "version": "0.1.0",
-  "description": "CLI tool to analyze git commit changes with AI",
-  "ty
+  "description": "AI-powered Git Commit Explainer – understand why your code changed, not just what changed",
+  "type": "module",
+  "bin": {
+    "whycode": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "whycode": "node src/cli.js"
+  },
+  "keywords": [
+    "git",
+    "cli",
+    "ai",
+    "code-review",
+    "deepseek",
+    "openai",
+    "developer-tools",
+    "commit-analysis"
+  ],
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

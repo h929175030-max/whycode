@@ -1,6 +1,10 @@
 import { execSync } from "node:child_process";
 
 export function getGitDiff() {
+  if (!hasGitRepo()) {
+    throw new Error("Not a git repository. Run whycode inside a git project.");
+  }
+
   try {
     const diff = execSync("git diff HEAD~1 HEAD", {
       encoding: "utf-8",
@@ -8,8 +12,7 @@ export function getGitDiff() {
     });
     return diff;
   } catch {
-    console.error("Error: unable to get git diff. Make sure you're in a git repository with at least one commit.");
-    process.exit(1);
+    throw new Error("Not enough commits. This repository has only one commit.");
   }
 }
 
