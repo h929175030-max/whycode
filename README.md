@@ -2,7 +2,7 @@
 
 > **Understand every commit. Not just what changed — but why.**
 
-[![npm version](https://img.shields.io/npm/v/whycode.svg)](https://www.npmjs.com/package/whycode)
+[![npm version](https://img.shields.io/npm/v/why-code.svg)](https://www.npmjs.com/package/why-code)
 [![Node.js >=18](https://img.shields.io/badge/node-%3E%3D18-green.svg)](https://nodejs.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg)](#tech-stack)
@@ -29,7 +29,7 @@ No more staring at diffs wondering what the original author was thinking.
 
 ```bash
 # No install. Works immediately in any git repo.
-npx whycode
+npx why-code
 ```
 
 ```
@@ -76,16 +76,16 @@ npx whycode
 
 ```bash
 # One-time use — no install needed
-npx whycode
+npx why-code
 
 # Global install
-npm install -g whycode
-whycode
+npm install -g why-code
+why-code
 
 # With AI (recommended)
 export DEEPSEEK_API_KEY=sk-xxx   # DeepSeek — fast & cheap
 export OPENAI_API_KEY=sk-xxx    # OpenAI — GPT-4o mini
-npx whycode
+npx why-code
 ```
 
 Works in any git repository. No config files. No account required.
@@ -108,7 +108,7 @@ git diff HEAD~1 → HEAD
          ▼                         ▼
 ┌─────────────────────────────────────────────┐
 │         Structured Report                   │
-│   WHAT / WHY / RISK / IMPACT / CONFIDENCE   │
+│   WHAT / WHY / RISK / IMPACT / CONFIDENCE    │
 └─────────────────────────────────────────────┘
          │
          ├──→ Terminal output (colored)
@@ -133,8 +133,8 @@ git diff HEAD~1 → HEAD
 ## CLI Options
 
 ```bash
-npx whycode              # Analyze HEAD~1 → HEAD
-whycode --help           # Show help
+npx why-code              # Analyze HEAD~1 → HEAD
+why-code --help           # Show help
 ```
 
 ---
@@ -143,7 +143,7 @@ whycode --help           # Show help
 
 **Code review:** Instead of reading 2,000 lines of diff, get a 5-line structured summary.
 
-**Onboarding:** Understand a new codebase in minutes by running `whycode` on recent commits.
+**Onboarding:** Understand a new codebase in minutes by running `why-code` on recent commits.
 
 **Debugging:** When production breaks, check `.whycode/history/` to see exactly what changed and why.
 
