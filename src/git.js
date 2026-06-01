@@ -23,3 +23,12 @@ export function getGitLog() {
     return "";
   }
 }
+
+export function hasGitRepo() {
+  try {
+    execSync("git rev-parse --git-dir", { encoding: "utf-8" });
+    return true;
+  } catch {
+    return false;
+  }
+}
