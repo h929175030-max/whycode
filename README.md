@@ -4,7 +4,7 @@
 
 [![npm version](https://img.shields.io/npm/v/why-code.svg)](https://www.npmjs.com/package/why-code)
 [![Node.js >=18](https://img.shields.io/badge/node-%3E%3D18-green.svg)](https://nodejs.org/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/whycode/whycode/blob/main/LICENSE)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg)](#tech-stack)
 
 ---
@@ -25,20 +25,26 @@ No more staring at diffs wondering what the original author was thinking.
 
 ---
 
-## 5-Second Demo
+## Quick Demo
 
 ```bash
-# No install. Works immediately in any git repo.
+# Set your API key (one-time)
+export DEEPSEEK_API_KEY=sk-xxx
+
+# Analyze any commit — no install needed
 npx why-code
 ```
 
 ```
-🦊  WhyCode v0.1.0
+🧠 WhyCode v0.3.0
 ──────────────────────────────
+
+📋  Commit: a3f2c1d
+📄  Files: 3 changed (+47 / -12 lines)
 
 ⚙️  WHAT
    Added null-check for expired subscription objects before
-   processing payment.
+   processing payment. Removed deprecated retry logic.
 
 💡  WHY
    Users with lapsed subscriptions were hitting a TypeError when
@@ -46,13 +52,15 @@ npx why-code
    500 errors in production.
 
 ⚠️  RISK
-   Low
+   Low — defensive check, no logic change to happy path
 
 📦  IMPACT
-   Affects 1 file(s). Includes source code changes.
+   Affects payment processing module. Safe to deploy.
 
 📊  CONFIDENCE
-   High
+   85%
+
+💰  Model: deepseek-chat | Tokens: 1200+180 | Cost: ~$0.0002
 
 ──────────────────────────────
 ✓  saved to .whycode/latest.md
@@ -61,18 +69,7 @@ npx why-code
 
 ---
 
-## Before vs After
-
-| Scenario | Without WhyCode | With WhyCode |
-|---|---|---|
-| **Joining a new codebase** | Stare at diffs, guess intent | Understand *why* in seconds |
-| **Reviewing a PR** | Read 2,000 lines of diff | Get a structured summary |
-| **Debugging production** | "Who changed this and why?" | Search `.whycode/history/` |
-| **Coming back from vacation** | Forget what you did 3 weeks ago | Every decision is recorded |
-
----
-
-## Quick Start
+## Install
 
 ```bash
 # One-time use — no install needed
@@ -80,74 +77,89 @@ npx why-code
 
 # Global install
 npm install -g why-code
-why-code
-
-# With AI (recommended)
-export DEEPSEEK_API_KEY=sk-xxx   # DeepSeek — fast & cheap
-export OPENAI_API_KEY=sk-xxx    # OpenAI — GPT-4o mini
-npx why-code
-```
-
-Works in any git repository. No config files. No account required.
-
-> **Zero-config mode:** Runs immediately with rule-based analysis. Add an API key for full AI-powered reasoning.
-
----
-
-## How It Works
-
-```
-git diff HEAD~1 → HEAD
-        │
-        ▼
-┌──────────────────┐    ┌─────────────────────┐
-│  DeepSeek / GPT  │ or │  Rule-based Parser  │
-│  (if API key)    │    │  (zero-config mode) │
-└────────┬─────────┘    └──────────┬──────────┘
-         │                         │
-         ▼                         ▼
-┌─────────────────────────────────────────────┐
-│         Structured Report                   │
-│   WHAT / WHY / RISK / IMPACT / CONFIDENCE    │
-└─────────────────────────────────────────────┘
-         │
-         ├──→ Terminal output (colored)
-         ├──→ .whycode/latest.md
-         └──→ .whycode/history/YYYY-MM-DDTH...
+whycode
 ```
 
 ---
 
-## Features
+## API Keys
 
-- 🦊 **AI-powered analysis** — understands the *reasoning* behind code changes
-- ⚙️ **Zero config** — works immediately; add an API key for real AI
-- 🔑 **DeepSeek + OpenAI** — choose your provider via environment variable
-- 📁 **Local history** — every report auto-saved, searchable forever
-- 🪶 **Zero dependencies** — pure Node.js, no framework bloat
-- 📋 **Structured output** — WHAT / WHY / RISK / IMPACT / CONFIDENCE, every time
-- 🛡️ **Graceful fallback** — API fails? Falls back to rule-based analysis. Never crashes.
+WhyCode requires an AI API key for analysis. Set one via environment variable:
+
+```bash
+export DEEPSEEK_API_KEY=sk-xxx   # Recommended — fast & cheap
+# or
+export OPENAI_API_KEY=sk-xxx     # GPT-4o mini
+```
+
+No API key? Use `--mock` for basic rule-based analysis:
+
+```bash
+npx why-code --mock
+```
 
 ---
 
 ## CLI Options
 
 ```bash
-npx why-code              # Analyze HEAD~1 → HEAD
-why-code --help           # Show help
+npx why-code                          Analyze last commit (HEAD~1 → HEAD)
+npx why-code --staged                 Analyze staged changes
+npx why-code --working                 Analyze unstaged working directory changes
+npx why-code --commit abc123          Analyze a specific commit
+npx why-code --last 5                 Analyze last 5 commits
+npx why-code --range abc..def         Analyze diff between two commits
+npx why-code --from main --to feature Analyze diff between branches
+npx why-code --mock                   Rule-based analysis (no API key needed)
+npx why-code --markdown               Output full Markdown report
+npx why-code --help                   Show help
+npx why-code --version                Show version
 ```
+
+| Option | Short | Description |
+|---|---|---|
+| `--staged` | | Analyze staged (cached) changes |
+| `--working` | | Analyze unstaged working directory changes |
+| `--commit <hash>` | `-c` | Analyze a specific commit |
+| `--last <n>` | `-n` | Analyze last N commits |
+| `--range <a..b>` | `-r` | Analyze diff between two refs |
+| `--from <ref>` | | Start ref for range (use with `--to`) |
+| `--to <ref>` | | End ref for range (use with `--from`) |
+| `--mock` | | Use rule-based analysis without AI |
+| `--markdown` | `-m` | Output Markdown report to stdout |
+| `--help` | `-h` | Show help |
+| `--version` | `-v` | Show version |
 
 ---
 
 ## Use Cases
 
-**Code review:** Instead of reading 2,000 lines of diff, get a 5-line structured summary.
+**Code review:** Instead of reading 2,000 lines of diff, get a structured summary.
 
-**Onboarding:** Understand a new codebase in minutes by running `why-code` on recent commits.
+**Onboarding:** Understand a new codebase in minutes by running `whycode` on recent commits.
+
+**PR review:** Use `--range main..feature-branch` to understand an entire pull request at once.
 
 **Debugging:** When production breaks, check `.whycode/history/` to see exactly what changed and why.
 
 **Team communication:** Share `.whycode/latest.md` as a commit summary for your team.
+
+---
+
+## How It Works
+
+```
+git diff → AI analysis → Structured report
+                │
+                ├── Terminal output (WHAT/WHY/RISK/IMPACT/CONFIDENCE)
+                ├── .whycode/latest.md
+                └── .whycode/history/YYYY-MM-DDTH...
+```
+
+**Large diff handling:** WhyCode uses a 3-tier strategy:
+1. **Full diff** — if under 100KB, send everything
+2. **Smart truncation** — keep the most-changed files, summarize the rest
+3. **File-level summary** — for very large diffs (300KB+), send only file names and stats
 
 ---
 
