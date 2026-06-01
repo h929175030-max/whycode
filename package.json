@@ -1,11 +1,15 @@
 {
   "name": "whycode",
   "version": "0.1.0",
-  "description": "AI-powered Git Commit Explainer – understand why your code changed, not just what changed",
+  "description": "Understand every commit. Not just what changed — but why.",
+  "author": "WhyCode Team <team@whycode.dev>",
   "type": "module",
   "bin": {
     "whycode": "./src/cli.js"
   },
+  "files": [
+    "src"
+  ],
   "scripts": {
     "start": "node src/cli.js",
     "whycode": "node src/cli.js"
@@ -22,9 +26,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "https://github.com/whycode/whycode.git"
   },
-  "author": "",
   "license": "MIT",
   "engines": {
     "node": ">=18"

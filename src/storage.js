@@ -1,22 +1,27 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const whycodeDir = join(process.cwd(), ".whycode");
-const historyDir = join(whycodeDir, "history");
+function getWhycodeDir() {
+  return join(process.cwd(), ".whycode");
+}
+
+function getHistoryDir() {
+  return join(getWhycodeDir(), "history");
+}
 
 export function ensureDirs() {
-  mkdirSync(historyDir, { recursive: true });
+  mkdirSync(getHistoryDir(), { recursive: true });
 }
 
 export function writeLatest(markdown) {
-  const path = join(whycodeDir, "latest.md");
+  const path = join(getWhycodeDir(), "latest.md");
   writeFileSync(path, markdown, "utf-8");
   return path;
 }
 
 export function writeHistory(markdown) {
   const ts = new Date().toISOString().replace(/[:.]/g, "-");
-  const path = join(historyDir, `${ts}.md`);
+  const path = join(getHistoryDir(), `${ts}.md`);
   writeFileSync(path, markdown, "utf-8");
   return path;
 }
